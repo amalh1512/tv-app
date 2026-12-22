@@ -1,0 +1,30 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f2f7;
+  text-align: center;
+}
+
+#cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+article {
+  width: 220px;
+  background: white;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+article img {
+  width: 100%;
+}
+
+@media (max-width: 500px) {
+  article {
+    width: 100%;
+  }
+}

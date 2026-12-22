@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>הסדרות שלי</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <h1>הסדרות שלי</h1>
+  <p>מוצאים את הסדרה הבאה לבינג׳</p>
+
+  <form id="search-form">
+    <label for="search-input">שם הסדרה:</label>
+    <input id="search-input" type="text">
+    <button>חיפוש</button>
+  </form>
+
+  <label for="genre">ז'אנר:</label>
+  <select id="genre">
+    <option value="all">הכול</option>
+    <option value="Comedy">קומדיה</option>
+    <option value="Drama">דרמה</option>
+    <option value="Romance">רומנטיקה</option>
+  </select>
+
+<label for="sort">מיון:</label>
+<select id="sort">
+  <option value="default">רגיל</option>
+  <option value="rating">דירוג: מהגבוה לנמוך</option>
+  <option value="newest">מהחדש לישן</option>
+</select>
+  <label for="language">שפה:</label>
+  <select id="language">
+    <option value="all">הכול</option>
+  </select>
+  
+  <label><input type="checkbox" id="only-fav"> רק מועדפים</label>
+
+  <p id="status"></p>
+  <div id="cards"></div>
+</body>
+</html>
