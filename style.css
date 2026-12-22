@@ -1,30 +1,369 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@300;400;600&display=swap');
+
+/* צבעים: מצב בהיר (שנהב וזהב) */
 body {
-  font-family: Arial, sans-serif;
-  background: #f2f2f7;
+  --bg: #f7f3ea;
+  --card: #fffdf8;
+  --text: #1a1712;
+  --muted: #7a7061;
+  --gold: #a8822f;
+  --line: rgba(168, 130, 47, 0.3);
+
+  margin: 0;
+  padding: 40px 16px 80px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  font-family: "Poppins", "Avenir Next", Arial, sans-serif;
+  font-weight: 300;
+  background: var(--bg);
+  color: var(--text);
   text-align: center;
 }
 
-#cards {
+/* מצב כהה (שחור וזהב) */
+body.dark {
+  --bg: #0b0a08;
+  --card: #151310;
+  --text: #f3ecdc;
+  --muted: #a89e8a;
+  --gold: #d4af5a;
+  --line: rgba(212, 175, 90, 0.28);
+  background: radial-gradient(ellipse at top, #241d0f, var(--bg) 55%) fixed;
+  background-color: var(--bg);
+}
+
+/* אלמנט עם hidden תמיד מוסתר */
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- כותרת ---------- */
+h1 {
+  margin: 24px 0 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 3.6rem;
+  font-weight: 800;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+
+h1 + p {
+  margin: 8px 0 32px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+/* קו זהב קטן מתחת לכותרת */
+h1 + p::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 1px;
+  margin: 18px auto 0;
+  background: var(--gold);
+}
+
+/* ---------- כפתורים ושדות ---------- */
+button {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  padding: 11px 24px;
+  font: inherit;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+
+button:hover {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+input, select {
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--gold);
+}
+
+#dark-mode {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 8px 14px;
+}
+
+#search-form {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 16px;
-  margin-top: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#search-form label {
+  color: var(--muted);
+}
+
+#search-input {
+  width: min(380px, 80vw);
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 880px;
+  margin: 28px auto;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+#stats {
+  margin-top: 28px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.25rem;
+  color: var(--gold);
+}
+
+#count {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ---------- כרטיסים ---------- */
+#cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 32px;
+  max-width: 1200px;
+  margin: 32px auto;
 }
 
 article {
-  width: 220px;
-  background: white;
-  border-radius: 12px;
-  padding: 12px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
+}
+
+article:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
 }
 
 article img {
+  order: -1; /* התמונה ראשונה בכרטיס */
   width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
 }
 
+article h2 {
+  margin: 16px 12px 6px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+article p {
+  margin: 3px 12px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* הדירוג כתגית על הפוסטר */
+article img + p {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  padding: 6px 14px;
+  background: rgba(11, 10, 8, 0.85);
+  color: #d4af5a;
+  font-weight: 600;
+}
+
+details {
+  margin: 12px 14px 16px;
+  text-align: left;
+  font-size: 0.85rem;
+}
+
+summary {
+  text-align: center;
+  cursor: pointer;
+  color: var(--gold);
+}
+
+article button {
+  margin: auto 14px 0;
+}
+
+#load-more {
+  margin: 16px 0;
+}
+
+#to-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--card);
+}
+
+/* ---------- עיגולים ותנועה ---------- */
+body {
+  --coral: #d4af5a;
+  --violet: #8a6d2b;
+}
+
+/* אור זהוב עדין ברקע */
+body,
+body.dark {
+  background:
+    radial-gradient(circle at 10% 8%, rgba(212, 175, 90, 0.10), transparent 32%),
+    radial-gradient(circle at 90% 12%, rgba(212, 175, 90, 0.10), transparent 32%),
+    radial-gradient(circle at 50% 0%, rgba(212, 175, 90, 0.16), transparent 40%),
+    var(--bg);
+}
+
+/* כותרת שמרחפת בעדינות */
+h1 {
+  text-shadow: 0 0 30px rgba(212, 175, 90, 0.45);
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(-7px); }
+}
+
+h1 + p::after {
+  width: 110px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--violet), var(--coral), var(--gold));
+}
+
+button {
+  border: none;
+  border-radius: 999px;
+  color: #1a1208;
+  font-weight: 600;
+  letter-spacing: 1px;
+  background: linear-gradient(120deg, #b8923f, #f3dc9b, #d4af5a, #b8923f);
+  background-size: 250% 100%;
+  box-shadow: 0 6px 18px rgba(212, 175, 90, 0.25);
+  transition: background-position 0.6s, transform 0.2s;
+}
+
+button:hover {
+  color: #1a1208;
+  background: linear-gradient(120deg, #b8923f, #f3dc9b, #d4af5a, #b8923f);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  transform: scale(1.07);
+}
+
+input, select {
+  border-radius: 999px;
+  padding: 10px 16px;
+}
+
+input:focus, select:focus {
+  outline: 2px solid var(--coral);
+}
+
+.filters {
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 18px;
+  background: var(--card);
+}
+
+article {
+  border-radius: 24px;
+}
+
+article:hover {
+  transform: translateY(-10px) rotate(-1deg);
+  border-color: var(--coral);
+  box-shadow: 0 18px 45px rgba(212, 175, 90, 0.3);
+}
+
+article img {
+  transition: transform 0.4s;
+}
+
+article:hover img {
+  transform: scale(1.05);
+}
+
+article h2 {
+  position: relative; /* שהשם יישאר מעל התמונה כשהיא גדלה */
+}
+
+article img + p {
+  z-index: 1;
+  top: 12px;
+  left: 12px;
+  border-radius: 999px;
+}
+
+/* הז'אנרים כתגית זהב */
+article img + p + p {
+  position: relative;
+  align-self: center;
+  padding: 3px 14px;
+  border-radius: 999px;
+  color: var(--text);
+  background: rgba(212, 175, 90, 0.18);
+}
+
+#to-top {
+  background: linear-gradient(120deg, #f3dc9b, #b8923f);
+}
+
+h1 + p,
+#search-form label,
+#count {
+  color: var(--text);
+}
+
+/* מי שביקש פחות תנועה במחשב */
+@media (prefers-reduced-motion: reduce) {
+  h1 {
+    animation: none;
+  }
+}
+
+/* ---------- טלפון ---------- */
 @media (max-width: 500px) {
-  article {
-    width: 100%;
+  h1 {
+    margin-top: 40px;
+    font-size: 2.3rem;
+  }
+
+  #cards {
+    grid-template-columns: 1fr;
   }
 }
