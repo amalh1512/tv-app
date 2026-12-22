@@ -1,19 +1,17 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@300;400;600&display=swap');
-
 /* צבעים: מצב בהיר (שנהב וזהב) */
 body {
   --bg: #f7f3ea;
   --card: #fffdf8;
   --text: #1a1712;
   --muted: #7a7061;
-  --gold: #a8822f;
+  --gold: #7d5f1c;
   --line: rgba(168, 130, 47, 0.3);
 
   margin: 0;
   padding: 40px 16px 80px;
   min-height: 100vh;
   box-sizing: border-box;
-  font-family: "Poppins", "Avenir Next", Arial, sans-serif;
+  font-family: "Avenir Next", Arial, sans-serif;
   font-weight: 300;
   background: var(--bg);
   color: var(--text);
@@ -40,7 +38,7 @@ body.dark {
 /* ---------- כותרת ---------- */
 h1 {
   margin: 24px 0 0;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: Georgia, serif;
   font-size: 3.6rem;
   font-weight: 800;
   color: var(--gold);
@@ -136,7 +134,7 @@ input[type="checkbox"] {
 
 #stats {
   margin-top: 28px;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: Georgia, serif;
   font-size: 1.25rem;
   color: var(--gold);
 }
@@ -148,14 +146,16 @@ input[type="checkbox"] {
 
 /* ---------- כרטיסים ---------- */
 #cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 32px;
   max-width: 1200px;
   margin: 32px auto;
 }
 
 article {
+  width: 260px;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -181,7 +181,7 @@ article img {
 
 article h2 {
   margin: 16px 12px 6px;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: Georgia, serif;
   font-size: 1.3rem;
   font-weight: 600;
 }
@@ -227,7 +227,7 @@ article button {
 #to-top {
   position: fixed;
   bottom: 20px;
-  right: 20px;
+  left: 20px; /* בצד שמאל, כדי שהתג של Netlify לא יסתיר */
   background: var(--card);
 }
 
@@ -363,7 +363,16 @@ h1 + p,
     font-size: 2.3rem;
   }
 
-  #cards {
-    grid-template-columns: 1fr;
+  article {
+    width: 100%;
   }
+}
+
+/* התווית והתפריט שלה תמיד באותה שורה */
+.field {
+  white-space: nowrap;
+}
+
+#show-all {
+  margin-left: 8px;
 }

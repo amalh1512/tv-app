@@ -3,49 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>What to Watch?</title>  <link rel="stylesheet" href="style.css">
+  <title>What to Watch?</title>
+  <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
 <body>
   <button id="dark-mode">🌙 Dark mode</button>
-  <h1>🎬 What to Watch?</h1>    <p>Discover your next favorite TV series</p>
+  <h1>🎬 What to Watch?</h1>
+  <p>Discover your next favorite TV series</p>
+
   <form id="search-form">
     <label for="search-input">Show name:</label>
-    <input id="search-input" type="text">
+    <input id="search-input" type="text" placeholder="Leave empty to see all shows">
     <button>Search</button>
   </form>
 
   <div class="filters">
-    <label for="genre">Genre:</label>
-    <select id="genre">
-      <option value="all">All</option>
-      <option value="Comedy">Comedy</option>
-      <option value="Drama">Drama</option>
-      <option value="Romance">Romance</option>
-      <option value="Action">Action</option>
-      <option value="Crime">Crime</option>
-      <option value="Fantasy">Fantasy</option>
-      <option value="Horror">Horror</option>
-    </select>
+    <span class="field">
+      <label for="genre">Genre:</label>
+      <select id="genre"><option value="all">All</option></select>
+    </span>
 
-    <label for="sort">Sort by:</label>
-    <select id="sort">
-      <option value="default">Default</option>
-      <option value="rating">Rating: high to low</option>
-      <option value="newest">Newest first</option>
-    </select>
+    <span class="field">
+      <label for="sort">Sort by:</label>
+      <select id="sort">
+        <option value="default">Default</option>
+        <option value="rating">Rating: high to low</option>
+        <option value="newest">Newest first</option>
+      </select>
+    </span>
 
-    <label for="language">Language:</label>
-    <select id="language">
-      <option value="all">All</option>
-    </select>
+    <span class="field">
+      <label for="language">Language:</label>
+      <select id="language"><option value="all">All</option></select>
+    </span>
 
-    <label><input type="checkbox" id="only-fav"> Favorites only (<span id="fav-count">0</span>)</label>
+    <span class="field">
+      <label><input type="checkbox" id="only-fav"> Favorites only (<span id="fav-count">0</span>)</label>
+    </span>
   </div>
 
   <button id="surprise">🎲 Surprise me</button>
+  <button id="show-all" hidden>↩ Back to all</button>
 
-  <p id="status"></p>
+  <p id="status" role="status"></p>
   <p id="stats"></p>
   <p id="count"></p>
   <div id="cards"></div>
